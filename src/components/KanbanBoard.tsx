@@ -373,15 +373,24 @@ function KanbanBoard() {
   };
 
   return (
-    <div className="m-auto flex min-h-screen w-full items-center overflow-x-auto overflow-y-hidden px-6 py-6">
+    <div className="flex min-h-screen w-full flex-col">
+      <header className="sticky top-0 z-10 border-b border-white/5 bg-zinc-950/60 backdrop-blur-xl">
+        <div className="flex items-center justify-center gap-4 px-8 py-4">
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            Kanban Board
+          </h1>
+        </div>
+      </header>
+
+      <main className="flex-1 overflow-x-auto overflow-y-hidden">
       <DndContext
         sensors={sensors}
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
         onDragOver={onDragOver}
       >
-        <div className="m-auto flex gap-4">
-          <div className="flex gap-4">
+        <div className="mx-auto flex w-max items-start gap-5 px-8 py-8">
+          <div className="flex items-start gap-5">
             <SortableContext items={columnIds}>
               {columns.map((column) => (
                 <ColumnContainer
@@ -400,9 +409,9 @@ function KanbanBoard() {
           </div>
           <button
             onClick={createNewColumn}
-            className="flex h-15 min-w-50 cursor-pointer gap-2 rounded-lg border border-gray-500 bg-gray-600 p-2 text-center text-md text-white ring-blue-400 hover:ring-2"
+            className="flex h-14 w-72 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/2 text-sm font-medium text-zinc-400 transition hover:border-indigo-400/60 hover:bg-indigo-500/10 hover:text-indigo-300"
           >
-            <Plusicon />
+            <Plusicon className="size-5" />
             Add Column
           </button>
         </div>
@@ -429,6 +438,7 @@ function KanbanBoard() {
           document.body,
         )}
       </DndContext>
+      </main>
 
       {taskModal && (
         <TaskModal
